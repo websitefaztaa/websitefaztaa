@@ -1,0 +1,1049 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FazTaa - Pengembangan Teknologi & Solusi Digital</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #2a5bd7;
+            --primary-dark: #1e429f;
+            --secondary: #10b981;
+            --dark: #1f2937;
+            --light: #f8fafc;
+            --gray: #6b7280;
+            --gradient: linear-gradient(135deg, #2a5bd7 0%, #10b981 100%);
+            --whatsapp: #25D366;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: var(--dark);
+            background-color: var(--light);
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 800;
+            line-height: 1.2;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header & Navigation */
+        header {
+            background-color: white;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            position: fixed;
+            width: 100%;
+            z-index: 1000;
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 900;
+            font-size: 1.8rem;
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        .logo i {
+            color: var(--secondary);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        nav a:hover {
+            color: var(--primary);
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background-color: var(--primary);
+            transition: width 0.3s;
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        .cta-button {
+            background: var(--gradient);
+            color: white;
+            padding: 12px 24px;
+            border-radius: 50px;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-block;
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(42, 91, 215, 0.3);
+        }
+
+        .whatsapp-button {
+            background-color: var(--whatsapp);
+            color: white;
+            padding: 12px 24px;
+            border-radius: 50px;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .whatsapp-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(37, 211, 102, 0.3);
+            color: white;
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 180px 0 100px;
+            background: linear-gradient(135deg, rgba(42, 91, 215, 0.05) 0%, rgba(16, 185, 129, 0.05) 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            background: var(--gradient);
+            opacity: 0.05;
+            top: -100px;
+            right: -100px;
+        }
+
+        .hero-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .hero-text h1 {
+            font-size: 3.2rem;
+            margin-bottom: 20px;
+            color: var(--dark);
+        }
+
+        .hero-text h1 span {
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .hero-text p {
+            font-size: 1.1rem;
+            margin-bottom: 30px;
+            color: var(--gray);
+        }
+
+        .founder-card {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.5s;
+        }
+
+        .founder-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .founder-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 8px;
+            background: var(--gradient);
+        }
+
+        .founder-icon {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: var(--gradient);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            color: white;
+            font-size: 3rem;
+        }
+
+        .founder-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 5px;
+        }
+
+        .founder-card .title {
+            color: var(--primary);
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .stats {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 20px;
+            border-top: 1px solid #e5e7eb;
+            padding-top: 20px;
+        }
+
+        .stat-item h4 {
+            font-size: 1.8rem;
+            color: var(--primary);
+        }
+
+        .stat-item p {
+            font-size: 0.9rem;
+            color: var(--gray);
+        }
+
+        /* Section Styling */
+        section {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            color: var(--dark);
+        }
+
+        .section-title p {
+            color: var(--gray);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Services Section */
+        .services {
+            background-color: white;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .service-card {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: 1px solid #e5e7eb;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .service-icon {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            background: var(--gradient);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            color: white;
+            font-size: 1.8rem;
+        }
+
+        .service-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--dark);
+        }
+
+        .service-card p {
+            color: var(--gray);
+            margin-bottom: 20px;
+            flex-grow: 1;
+        }
+
+        /* Skills Section */
+        .skills-section {
+            background: linear-gradient(135deg, rgba(42, 91, 215, 0.03) 0%, rgba(16, 185, 129, 0.03) 100%);
+        }
+
+        .skills-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+        }
+
+        .skill-item {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            transition: transform 0.3s;
+        }
+
+        .skill-item:hover {
+            transform: translateY(-5px);
+        }
+
+        .skill-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: var(--gradient);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            flex-shrink: 0;
+        }
+
+        .skill-item h4 {
+            font-size: 1.2rem;
+            margin-bottom: 5px;
+        }
+
+        /* Achievements Section */
+        .achievements-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .achievement-card {
+            text-align: center;
+            padding: 30px 20px;
+            border-radius: 15px;
+            background: white;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s;
+        }
+
+        .achievement-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .achievement-number {
+            font-size: 3rem;
+            font-weight: 800;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 10px;
+        }
+
+        .achievement-card h4 {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+        }
+
+        /* Why Choose Us Section */
+        .why-us {
+            background-color: white;
+        }
+
+        .why-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .why-item {
+            padding: 25px;
+            border-radius: 15px;
+            background: linear-gradient(135deg, rgba(42, 91, 215, 0.05) 0%, rgba(16, 185, 129, 0.05) 100%);
+            border-left: 5px solid var(--primary);
+        }
+
+        .why-item h4 {
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .why-item i {
+            color: var(--primary);
+        }
+
+        /* Contact Section */
+        .contact-section {
+            background: linear-gradient(135deg, rgba(42, 91, 215, 0.05) 0%, rgba(16, 185, 129, 0.05) 100%);
+        }
+
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 50px;
+            text-align: center;
+        }
+
+        .contact-info h3 {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+        }
+
+        .contact-info p {
+            margin-bottom: 30px;
+            color: var(--gray);
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .contact-details {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            max-width: 500px;
+            margin: 0 auto 40px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            text-align: left;
+        }
+
+        .contact-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--gradient);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+
+        .contact-action {
+            margin-top: 30px;
+        }
+
+        .contact-action h4 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+        }
+
+        .contact-action p {
+            color: var(--gray);
+            margin-bottom: 25px;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 60px 0 30px;
+        }
+
+        .footer-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-col h3 {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            color: white;
+        }
+
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 900;
+            font-size: 1.8rem;
+            color: white;
+            margin-bottom: 20px;
+            text-decoration: none;
+        }
+
+        .footer-col p {
+            color: #d1d5db;
+            margin-bottom: 20px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+        }
+
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+            transition: background-color 0.3s;
+        }
+
+        .social-links a:hover {
+            background-color: var(--primary);
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .footer-links a {
+            color: #d1d5db;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: white;
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #9ca3af;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .hero-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .hero-text h1 {
+                font-size: 2.8rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 15px;
+            }
+            
+            .hero {
+                padding: 200px 0 80px;
+            }
+            
+            .hero-text h1 {
+                font-size: 2.4rem;
+            }
+            
+            section {
+                padding: 60px 0;
+            }
+            
+            .section-title h2 {
+                font-size: 2rem;
+            }
+            
+            .contact-item {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .hero-text h1 {
+                font-size: 2rem;
+            }
+            
+            .founder-card, .service-card, .skill-item, .achievement-card, .why-item {
+                padding: 20px;
+            }
+            
+            .contact-details {
+                gap: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header & Navigation -->
+    <header>
+        <div class="container header-container">
+            <a href="#" class="logo">
+                <i class="fas fa-code"></i>
+                <span>FazTaa Store</span>
+            </a>
+            
+            <nav>
+                <ul>
+                    <li><a href="#home">Beranda</a></li>
+                    <li><a href="#about">Tentang</a></li>
+                    <li><a href="#services">Layanan</a></li>
+                    <li><a href="#achievements">Pencapaian</a></li>
+                    <li><a href="#contact">Kontak</a></li>
+                </ul>
+            </nav>
+            
+            <a href="#contact" class="cta-button">Hubungi Kami</a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="container hero-content">
+            <div class="hero-text">
+                <h1>Kisah Sukses <span>Okta Delphi Ariyansyah</span>, Owner FazTaa</h1>
+                <p>Selami Perjalanan Inspiratif Okta Delphi Ariyansyah, Seorang Pelajar SMA Yang Berhasil Menggapai Impian Dan Mencapai Kesuksesan Luar Biasa Di Dunia Bisnis Teknologi. Dengan Pengalaman Lebih Dari 4 Tahun Di Bidang Bisnis Dan Pengembangan Teknologi, Okta Telah Membuktikan Dirinya Sebagai Salah Satu Entrepreneur Muda Berbakat Di Indonesia.</p>
+                <a href="#about" class="cta-button">Pelajari Lebih Lanjut</a>
+            </div>
+            
+            <div class="founder-card">
+                <div class="founder-icon">
+                    <i class="fas fa-user-tie"></i>
+                </div>
+                <h3>Okta Delphi Ariyansyah</h3>
+                <p class="title">Owner FazTaa</p>
+                <p>Entrepreneur Muda Dengan Spesialisasi Dalam Pengembangan Website, Aplikasi, Dan File Setting Dengan Lebih Dari 1000+ Testimoni Positif.</p>
+                
+                <div class="stats">
+                    <div class="stat-item">
+                        <h4>4+</h4>
+                        <p>Tahun Pengalaman</p>
+                    </div>
+                    <div class="stat-item">
+                        <h4>100+</h4>
+                        <p>Proyek Selesai</p>
+                    </div>
+                    <div class="stat-item">
+                        <h4>1000+</h4>
+                        <p>Testimoni Positif</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tentang FazTaa -->
+    <section id="about" class="about-section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Tentang FazTaa</h2>
+                <p>FazTaa Adalah Perusahaan Yang Bergerak Di Bidang Pengembangan Website Dan Aplikasi, Developer File Setting, Serta Jual Beli Akun Game Di Region Jawa Barat. Berawal Dari Nol, Okta Telah Berhasil Membangun FazTaa Menjadi Perusahaan Dengan Ribuan Relasi Dan Telah Melayani Lebih Dari 100+ Pesanan Website Dan Aplikasi.</p>
+            </div>
+            
+            <div class="skills-section">
+                <div class="container">
+                    <div class="section-title">
+                        <h2>Keahlian Okta Delphi Ariyansyah</h2>
+                    </div>
+                    
+                    <div class="skills-container">
+                        <div class="skill-item">
+                            <div class="skill-icon">
+                                <i class="fas fa-laptop-code"></i>
+                            </div>
+                            <div>
+                                <h4>Developer Website & Aplikasi</h4>
+                                <p>Berpengalaman Dalam Pengembangan Website Dan Aplikasi Sesuai Kebutuhan Bisnis.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="skill-item">
+                            <div class="skill-icon">
+                                <i class="fas fa-cogs"></i>
+                            </div>
+                            <div>
+                                <h4>Spesialis File Setting</h4>
+                                <p>Lebih Dari 1000+ Testimoni Positif Sebagai Admin File Setting Terpercaya.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="skill-item">
+                            <div class="skill-icon">
+                                <i class="fas fa-briefcase"></i>
+                            </div>
+                            <div>
+                                <h4>Pengusaha Sukses</h4>
+                                <p>Pengalaman Lebih Dari 4 Tahun Di Dunia Bisnis Dan Teknologi.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="skill-item">
+                            <div class="skill-icon">
+                                <i class="fas fa-certificate"></i>
+                            </div>
+                            <div>
+                                <h4>E-Certificate</h4>
+                                <p>Menerima Berbagai E-Certificate Dari Kursus Dan Event Pengembangan Teknologi.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Layanan -->
+    <section id="services" class="services">
+        <div class="container">
+            <div class="section-title">
+                <h2>Layanan FazTaa</h2>
+                <p>Kami Menyediakan Solusi Teknologi Terbaik Untuk Membantu Bisnis Anda Berkembang Di Era Digital.</p>
+            </div>
+            
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-globe"></i>
+                    </div>
+                    <h3>Pengembangan Website & Aplikasi</h3>
+                    <p>Kami Menyediakan Jasa Pengembangan Website Dan Aplikasi Yang Sesuai Dengan Kebutuhan Bisnis Anda, Dengan Desain Modern Dan Fungsionalitas Optimal.</p>
+                    <a href="https://wa.me/6283171438229?text=Halo%20FazTaa,%20saya%20ingin%20konsultasi%20tentang%20pengembangan%20website/aplikasi" class="whatsapp-button" target="_blank" style="padding: 8px 20px; font-size: 0.9rem;">
+                        <i class="fab fa-whatsapp"></i> Pesan Sekarang
+                    </a>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-file-code"></i>
+                    </div>
+                    <h3>File Setting</h3>
+                    <p>Kami Membantu Anda Dalam Mengatur Dan Mengelola File Setting Dengan Aman Dan Terpercaya, Didukung Oleh Pengalaman Dengan Lebih Dari 1000+ Testimoni Positif.</p>
+                    <a href="https://wa.me/6283171438229?text=Halo%20FazTaa,%20saya%20ingin%20konsultasi%20tentang%20layanan%20file%20setting" class="whatsapp-button" target="_blank" style="padding: 8px 20px; font-size: 0.9rem;">
+                        <i class="fab fa-whatsapp"></i> Pesan Sekarang
+                    </a>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-gamepad"></i>
+                    </div>
+                    <h3>Jual Beli Akun Game</h3>
+                    <p>Kami Menyediakan Akun Game Yang Aman Dan Terpercaya Untuk Region Jawa Barat, Dengan Harga Yang Kompetitif Dan Kualitas Terjamin.</p>
+                    <a href="https://wa.me/6283171438229?text=Halo%20FazTaa,%20saya%20ingin%20bertanya%20tentang%20jual%20beli%20akun%20game" class="whatsapp-button" target="_blank" style="padding: 8px 20px; font-size: 0.9rem;">
+                        <i class="fab fa-whatsapp"></i> Pesan Sekarang
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pencapaian -->
+    <section id="achievements" class="achievements-section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Pencapaian FazTaa</h2>
+                <p>Berbagai Pencapaian Yang Telah Kami Raih Dalam Perjalanan Membangun FazTaa.</p>
+            </div>
+            
+            <div class="achievements-grid">
+                <div class="achievement-card">
+                    <div class="achievement-number">100+</div>
+                    <h4>Pesanan Website & Aplikasi</h4>
+                    <p>Telah Melayani Lebih Dari 100 Pesanan Pengembangan Website Dan Aplikasi.</p>
+                </div>
+                
+                <div class="achievement-card">
+                    <div class="achievement-number">1000+</div>
+                    <h4>Testimoni Positif</h4>
+                    <p>Diakui Sebagai Admin File Setting Terpercaya Dengan Testimoni Positif.</p>
+                </div>
+                
+                <div class="achievement-card">
+                    <div class="achievement-number">Ribuan</div>
+                    <h4>Relasi & Jaringan Bisnis</h4>
+                    <p>Telah Membangun Ribuan Relasi Dan Jaringan Bisnis Yang Kuat.</p>
+                </div>
+                
+                <div class="achievement-card">
+                    <div class="achievement-number">Banyak</div>
+                    <h4>Website Rumah Makan</h4>
+                    <p>Membangun Website Untuk Beberapa Rumah Makan Ternama Di Indonesia.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mengapa Memilih FazTaa -->
+    <section class="why-us">
+        <div class="container">
+            <div class="section-title">
+                <h2>Mengapa Memilih FazTaa?</h2>
+                <p>Berbagai Alasan Mengapa FazTaa Menjadi Pilihan Tepat Untuk Solusi Teknologi Anda.</p>
+            </div>
+            
+            <div class="why-grid">
+                <div class="why-item">
+                    <h4><i class="fas fa-calendar-alt"></i> Pengalaman 4+ Tahun</h4>
+                    <p>Lebih Dari 4 Tahun Pengalaman Di Bidang Bisnis Dan Teknologi, Memberikan Solusi Yang Matang Dan Terpercaya.</p>
+                </div>
+                
+                <div class="why-item">
+                    <h4><i class="fas fa-users"></i> Tim Profesional</h4>
+                    <p>Tim Yang Profesional Dan Berpengalaman Di Bidangnya Masing-Masing, Siap Memberikan Hasil Terbaik.</p>
+                </div>
+                
+                <div class="why-item">
+                    <h4><i class="fas fa-tags"></i> Harga Kompetitif</h4>
+                    <p>Harga Yang Kompetitif Dan Sesuai Dengan Kualitas Layanan Yang Kami Berikan.</p>
+                </div>
+                
+                <div class="why-item">
+                    <h4><i class="fas fa-shield-alt"></i> Garansi Kepuasan</h4>
+                    <p>Garansi Kepuasan Dan Layanan Pelanggan Yang Prima, Memastikan Anda Mendapatkan Yang Terbaik.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Kontak -->
+    <section id="contact" class="contact-section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Hubungi Kami</h2>
+                <p>Hubungi Kami Sekarang Untuk Membicarakan Kebutuhan Website, Aplikasi, Atau Akun Game Anda!</p>
+            </div>
+            
+            <div class="contact-container">
+                <div class="contact-info">
+                    <h3>Mari Bekerja Sama</h3>
+                    <p>Kami Siap Membantu Mewujudkan Ide Dan Kebutuhan Teknologi Anda. Hubungi Kami Melalui Informasi Kontak Berikut Untuk Konsultasi Gratis.</p>
+                    
+                    <div class="contact-details">
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-phone-alt"></i>
+                            </div>
+                            <div>
+                                <h4>Telepon / WhatsApp</h4>
+                                <p>+62 831-7143-8229</p>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <div>
+                                <h4>Email</h4>
+                                <p>faztaabusiness@gmail.com</p>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </div>
+                            <div>
+                                <h4>Lokasi</h4>
+                                <p>Jawa Barat, Indonesia</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-action">
+                        <h4>Siap Berdiskusi?</h4>
+                        <p>Klik Tombol Di Bawah Untuk Langsung Terhubung Dengan Kami Via WhatsApp</p>
+                        <a href="https://wa.me/6283171438229?text=Halo%20FazTaa,%20saya%20ingin%20konsultasi%20tentang%20layanan%20yang%20ditawarkan" class="whatsapp-button" target="_blank" style="padding: 15px 30px; font-size: 1.1rem;">
+                            <i class="fab fa-whatsapp"></i> Hubungi Via WhatsApp
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-container">
+                <div class="footer-col">
+                    <a href="#" class="footer-logo">
+                        <i class="fas fa-code"></i>
+                        <span>FazTaa</span>
+                    </a>
+                    <p>Perusahaan Pengembangan Teknologi Terpercaya Dengan Pengalaman Lebih Dari 4 Tahun, Menyediakan Solusi Website, Aplikasi, File Setting, Dan Akun Game.</p>
+                    
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="https://wa.me/6283171438229" target="_blank"><i class="fab fa-whatsapp"></i></a>
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-col">
+                    <h3>Layanan</h3>
+                    <ul class="footer-links">
+                        <li><a href="#services">Pengembangan Website</a></li>
+                        <li><a href="#services">Pengembangan Aplikasi</a></li>
+                        <li><a href="#services">File Setting</a></li>
+                        <li><a href="#services">Jual Beli Akun Game</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h3>Tautan Cepat</h3>
+                    <ul class="footer-links">
+                        <li><a href="#home">Beranda</a></li>
+                        <li><a href="#about">Tentang Kami</a></li>
+                        <li><a href="#achievements">Pencapaian</a></li>
+                        <li><a href="#contact">Kontak</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h3>Kontak Kami</h3>
+                    <ul class="footer-links">
+                        <li><i class="fas fa-phone-alt"></i> +62 831-7143-8229</li>
+                        <li><i class="fas fa-envelope"></i> faztaabusiness@gmail.com</li>
+                        <li><i class="fas fa-map-marker-alt"></i> Jawa Barat, Indonesia</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2026 FazTaa. Semua Hak Dilindungi.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('nav a, .cta-button[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if(targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if(targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // Header background on scroll
+        window.addEventListener('scroll', function() {
+            const header = document.querySelector('header');
+            if (window.scrollY > 100) {
+                header.style.boxShadow = '0 4px 12px rgba(0, 0, 0, 0.15)';
+            } else {
+                header.style.boxShadow = '0 4px 12px rgba(0, 0, 0, 0.08)';
+            }
+        });
+        
+        // WhatsApp button functionality
+        document.querySelectorAll('.whatsapp-button').forEach(button => {
+            button.addEventListener('click', function(e) {
+                // In a real implementation, you might want to track this click
+                console.log('WhatsApp button clicked: ', this.href);
+            });
+        });
+    </script>
+</body>
+</html>
